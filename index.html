@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Himanshu Tomar | Software Engineer</title>
+  <script>
+    const themeKey = 'himanshu-profile-theme';
+    const root = document.documentElement;
+    // Apply the saved theme before the first paint.
+    try {
+      root.classList.toggle('dark', localStorage.getItem(themeKey) === 'dark');
+    } catch {
+      // Local files may have storage disabled.
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #edf2f9;
+      --card: #fff;
+      --ink: #14223c;
+      --muted: #506079;
+      --line: #dce4ef;
+      --accent: #2457bc;
+      --tint: #edf4ff;
+    }
+    :root.dark {
+      color-scheme: dark;
+      --page: #0a1120;
+      --card: #141f33;
+      --ink: #f5f8ff;
+      --muted: #bac8dc;
+      --line: #34435c;
+      --accent: #a3c5ff;
+      --tint: #223554;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      justify-items: center;
+      align-items: start;
+      padding: clamp(12px, 4vw, 52px) 12px;
+      background: var(--page);
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+    main {
+      --pad: clamp(18px, 5vw, 40px);
+      width: min(100%, 740px);
+      min-width: 0;
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: 0 16px 54px #10254c14, 0 2px 6px #10254c08;
+    }
+    header { position: relative }
+    .cover {
+      display: block;
+      width: 100%;
+      height: clamp(128px, 21vw, 166px);
+      border-radius: 24px 24px 0 0;
+    }
+    .dark .cover { filter: brightness(.72) saturate(1.2) }
+    .icon {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+    button, a, summary {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    button, a {
+      font: 600 .875rem system-ui, sans-serif;
+      min-height: 44px;
+      padding: 0 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 12px;
+      text-decoration: none;
+      justify-content: center;
+    }
+    button {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      border: 0;
+      border-radius: 30px;
+    }
+    .sun, .dark .moon { display: none }
+    .dark .sun { display: block }
+    .content { padding: 0 var(--pad) var(--pad) }
+    .actions {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .avatar {
+      position: relative;
+      margin-top: -52px;
+      display: grid;
+      place-items: center;
+      width: 116px;
+      height: 116px;
+      border: 6px solid var(--card);
+      border-radius: 50%;
+      background: linear-gradient(145deg,#345ba0,#102444);
+      color: white;
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -2px;
+    }
+    nav, ul { display: flex; gap: 9px; flex-wrap: wrap }
+    nav { padding-bottom: 3px }
+    a:last-child { background: #265ac4; border-color: transparent; color: white }
+    h1, h2, p, ul { margin: 0 }
+    h1 { font-size: clamp(1.8rem,5vw,2.25rem); line-height: 1.2; letter-spacing: -.045em }
+    .role { color: var(--accent); font-weight: 600; margin-top: 5px }
+    p { color: var(--muted) }
+    .education { display: flex; align-items: center; gap: 8px; margin: 9px 0 16px; font-size: .925rem }
+    section { margin-top: 24px }
+    h2 { font-size: 1.125rem; letter-spacing: -.02em; margin-bottom: 12px }
+    ul { padding: 0; list-style: none }
+    li, .symbol {
+      background: var(--tint);
+      color: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .9rem;
+      font-weight: 600;
+      padding: 7px 12px;
+    }
+    .projects { border-top: 1px solid var(--line); padding-top: 21px }
+    details { border: 1px solid var(--line); border-radius: 14px; margin-top: 10px }
+    summary { padding: 12px 16px; gap: 12px; list-style: none; border-radius: inherit }
+    summary::-webkit-details-marker { display: none }
+    .symbol { padding: 9px }
+    .arrow { margin-left: auto; color: var(--muted) }
+    details[open] .arrow { transform: rotate(180deg) }
+    details p { margin: 0 18px 14px; font-size: .95rem }
+    strong { color: var(--ink) }
+    button:hover, a:hover, summary:hover { background: var(--tint); color: var(--accent) }
+    a:hover, details:hover { border-color: var(--accent) }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+    button:focus-visible { box-shadow: 0 0 0 4px var(--card) }
+    @media (prefers-reduced-motion: no-preference) {
+      button, a, summary, details { transition: background-color .18s, border-color .18s, color .18s }
+    }
+    @media (max-width: 580px) {
+      .actions { flex-direction: column; align-items: flex-start }
+      .avatar { width: 96px; height: 96px; margin-top: -42px; font-size: 1.9rem }
+      nav { width: 100%; gap: 6px }
+      a { flex: auto; padding: 0 7px; gap: 5px; font-size: .8125rem }
+      li { padding: 6px 9px }
+    }
+    @media (max-width: 370px) {
+      a .icon { display: none }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <svg class="cover" viewBox="0 0 740 166" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="#749ee0"/>
+          <stop offset=".68" stop-color="#d6e5ff"/>
+          <stop offset="1" stop-color="#ffdfbc"/>
+        </linearGradient>
+        <path id="pine" d="M0 0l-5 14 3-1-6 12 4-1-7 13h22L4 24l4 1-6-12 3 1Z"/>
+        <g id="grove">
+          <use href="#pine" transform="translate(0 8)"/>
+          <use href="#pine" transform="translate(13 0) scale(1.3)"/>
+          <use href="#pine" transform="translate(27 16) scale(.8)"/>
+          <use href="#pine" transform="translate(38 10)"/>
+        </g>
+      </defs>
+      <rect width="740" height="166" fill="url(#sky)"/>
+      <circle cx="440" cy="85" r="36" fill="#fff4da"/>
+      <path fill="#91afe1" d="M0 90L95 37 143 66 176 52 301 108 377 72 465 114 588 60 641 77 740 45V166H0Z"/>
+      <path fill="#587fc0" d="M0 61L118 103 229 66 285 95 316 91 437 139 508 110 557 104 664 58 740 95V166H0Z"/>
+      <path fill="#335996" d="M0 85Q148 92 259 136L364 151Q577 104 740 93V166H0Z"/>
+      <g fill="#173764">
+        <path d="M0 110Q150 134 364 166Q613 147 740 110V166H0Z"/>
+        <use href="#grove" x="0" y="78"/><use href="#grove" x="39" y="91"/>
+        <use href="#grove" x="82" y="100"/><use href="#grove" x="126" y="106"/>
+        <use href="#grove" x="592" y="101"/><use href="#grove" x="635" y="92"/>
+        <use href="#grove" x="680" y="87"/><use href="#grove" x="714" y="76"/>
+      </g>
+      <path stroke="#345786" stroke-width="2" fill="none" d="M320 41q6-1 10 5 3-7 10-8m12 18q4 0 7 4 2-5 7-6m-65 5q4 0 6 3 3-4 7-4"/>
+    </svg>
+    <button id="theme" type="button">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/>
+        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+      </svg>
+      <span>Dark mode</span>
+    </button>
+  </header>
+
+  <div class="content">
+    <div class="actions">
+      <div class="avatar" aria-hidden="true">HT</div>
+      <!-- Replace the example email address before sharing. -->
+      <nav aria-label="Contact Himanshu">
+        <a href="https://github.com/himanshutomar114">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-4c-5 1-5-2-7-3m13 7v-4a4 4 0 0 0-1-3c4-.5 7-2 7-7 0-1.5-.5-3-2-4 .3-1 .3-2 0-3l-4 2a14 14 0 0 0-6 0L5 1q-.6 1.5 0 3C1 8 3 14 10 15q-1 1-1 3"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/himanshutomar114/">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4"/><path stroke-width="2.6" d="M7 11v6m0-10v.1M11.5 17v-6m0 3a3 3 0 0 1 6 0v3"/></svg>
+          LinkedIn
+        </a>
+        <a href="mailto:himanshu@example.com">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+          Email
+        </a>
+      </nav>
+    </div>
+
+    <h1>Himanshu Tomar</h1>
+    <p class="role">Software Engineer &amp; Full-Stack Developer</p>
+    <p class="education">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6m4-2v7"/></svg>
+      USICT, GGSIPU, New Delhi
+    </p>
+    <p>I build full-stack web applications, from responsive interfaces to backend APIs. My work includes AI-powered tools that help people make sense of complex information.</p>
+
+    <section>
+      <h2>Technical skills</h2>
+      <ul>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse id="orbit" cx="12" cy="12" rx="11" ry="4"/><use href="#orbit" transform="rotate(60 12 12)"/><use href="#orbit" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1"/></svg>
+          React.js
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 10 5.5v11L12 23 2 17.5v-11zM9 16V8l6 8V8"/></svg>
+          Node.js
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path id="snake" d="M7 6V4q0-2 5-2t5 3v4q0 3-3 3h-4q-5 0-5 5-3 0-3-5t3-5h7M10 5h.1"/><use href="#snake" transform="rotate(180 12 12)"/></svg>
+          Python
+        </li>
+      </ul>
+    </section>
+
+    <!-- Sample descriptions and stacks. Replace with actual project details. -->
+    <section class="projects">
+      <h2>Selected projects</h2>
+      <details>
+        <summary>
+          <span class="symbol"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="7"/><path d="m9 9 2 2 4-4M7 14l-2 8 7-3 7 3-2-8"/></svg></span>
+          CertiFly
+          <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path id="down" d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <p>Event organizers can upload a participant list, generate personalized certificates and share a verification link with each recipient.</p>
+        <p><strong>Tech stack</strong> · React.js, Node.js, MongoDB</p>
+      </details>
+      <details>
+        <summary>
+          <span class="symbol"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3Q10 12 1 13q9 1 9 10 1-9 10-10-9-1-10-10ZM19 1v6m-3-3h6"/></svg></span>
+          AI Analyzer
+          <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg>
+        </summary>
+        <p>Readers can paste a long document to get an AI-generated summary and a list of key findings for review.</p>
+        <p><strong>Tech stack</strong> · React.js, Python, FastAPI</p>
+      </details>
+      <details>
+        <summary>
+          <span class="symbol"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v12l-6 6H4zM14 21v-6h6M8 8h8m-8 4h4"/></svg></span>
+          NookNotes
+          <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg>
+        </summary>
+        <p>A personal notebook where users can capture ideas, group notes by topic and search across their collection.</p>
+        <p><strong>Tech stack</strong> · React.js, Node.js, PostgreSQL</p>
+      </details>
+    </section>
+  </div>
+</main>
+<script>
+  const themeButton = document.querySelector('#theme');
+  function updateThemeLabel() {
+    themeButton.querySelector('span').textContent =
+      root.classList.contains('dark') ? 'Light mode' : 'Dark mode';
+  }
+
+  updateThemeLabel();
+  themeButton.addEventListener('click', () => {
+    const dark = root.classList.toggle('dark');
+    updateThemeLabel();
+    try {
+      localStorage.setItem(themeKey, dark ? 'dark' : 'light');
+    } catch {
+      // Keep the toggle usable even when storage is blocked.
+    }
+  });
+</script>
+</body>
+</html>
